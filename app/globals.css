@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: #080810;
+  color: #e0e0e0;
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0;
+  padding: 0;
+}
+
+.block-container {
+  padding: 1.5rem 1rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
+
+/* ── Signal tags ── */
+.tag { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; margin: 2px; }
+.tag-bull { background: rgba(0,245,212,0.15); color: #00f5d4; border: 1px solid #00f5d430; }
+.tag-bear { background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b30; }
+.tag-neut { background: rgba(245,166,35,0.15); color: #f5a623; border: 1px solid #f5a62330; }
+
+.section-header { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.18em; color: #00f5d4; border-bottom: 1px solid #00f5d420; padding-bottom: 6px; margin-top: 1.5rem; margin-bottom: 14px; }
+.verdict-box { background: rgba(255,214,10,0.06); border: 1px solid rgba(255,214,10,0.25); border-radius: 12px; padding: 20px 24px; margin-top: 10px; }
+
+/* ── Metrics ── */
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 16px; }
+.metric-tile { text-align: center; padding: 8px 4px; }
+.m-label { font-size: 11px; letter-spacing: 0.08em; color: #666; margin-bottom: 4px; }
+.m-value { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #e0e0e0; line-height: 1.1; }
+
+/* ── Metric cards (verdict row) ── */
+.metric-card { text-align: left; }
+.metric-card .metric-label { font-size: 11px; letter-spacing: 0.08em; color: #666; margin-bottom: 4px; }
+.metric-card .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #e0e0e0; line-height: 1.1; }
+
+/* ── Inputs / buttons ── */
+.rocky-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  padding: 10px 12px;
+  width: 100%;
+}
+.rocky-input:focus { border-color: #00f5d4; box-shadow: 0 0 0 2px rgba(0,245,212,0.25); outline: none; }
+
+.rocky-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  padding: 10px 12px;
+  width: 100%;
+}
+.rocky-select:focus { border-color: #00f5d4; box-shadow: 0 0 0 2px rgba(0,245,212,0.25); outline: none; }
+
+.rocky-btn {
+  background: #00f5d4;
+  color: #080810;
+  border: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  border-radius: 8px;
+  padding: 10px 28px;
+  cursor: pointer;
+  width: 100%;
+}
+.rocky-btn:disabled { opacity: 0.5; cursor: default; }
+
+.rocky-form { display: grid; grid-template-columns: 3fr 1.5fr 1fr; gap: 10px; align-items: stretch; }
+
+.hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+
+/* ── Tables ── */
+.rocky-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rocky-table th { text-align: left; color: #666; font-weight: 500; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11px; letter-spacing: 0.06em; }
+.rocky-table td { padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+/* ── Two-column layout ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+/* ── Sticky header ── */
+.rocky-sticky {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: rgba(8,8,16,0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,245,212,0.15); padding: 8px 24px;
+}
+
+.error-box { color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); background: rgba(255,107,107,0.06); border-radius: 8px; padding: 12px 16px; font-size: 13px; margin: 12px 0; }
+
+.expander { border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; margin-top: 20px; }
+.expander summary { cursor: pointer; padding: 12px 16px; font-size: 13px; color: #aaa; list-style: none; }
+.expander summary::-webkit-details-marker { display: none; }
+.expander .expander-body { padding: 0 16px 16px; }
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 768px) {
+  .block-container { max-width: 100%; padding-left: 0.75rem; padding-right: 0.75rem; }
+  .rocky-hero { text-align: center; }
+  .rocky-hero .hero-title { font-size: 44px; }
+  .rocky-divider { width: 180px; margin: 0 auto 24px; }
+  .section-header { text-align: center; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; gap: 16px; }
+  .rocky-form { grid-template-columns: 1fr; }
+  .verdict-box { padding: 14px 16px; }
+  .js-plotly-plot, .plotly-graph-div { touch-action: pan-y; }
+}
