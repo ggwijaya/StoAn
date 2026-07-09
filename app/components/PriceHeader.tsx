@@ -23,7 +23,7 @@ export default function PriceHeader({ data }: { data: AnalyzeResponse }) {
       <span
         style={{
           fontFamily: "Bebas Neue, sans-serif",
-          fontSize: 52,
+          fontSize: 32,
           color: "#00f5d4",
           letterSpacing: "0.08em",
         }}
@@ -47,13 +47,13 @@ export default function PriceHeader({ data }: { data: AnalyzeResponse }) {
       <span
         style={{
           fontFamily: "Bebas Neue, sans-serif",
-          fontSize: 28,
+          fontSize: 22,
           color: "#fff",
         }}
       >
         {p(price, ccy, isIdr)}
       </span>
-      <span style={{ fontSize: 14, color: chgColor }}>
+      <span style={{ fontSize: 13, color: chgColor }}>
         {arrow} {p(Math.abs(change), ccy, isIdr)} ({Math.abs(pctChg).toFixed(2)}%)
       </span>
       <span style={{ fontSize: 11, color: "#333", marginLeft: "auto" }}>
