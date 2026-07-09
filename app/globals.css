@@ -1,5 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
 
+/* ── Design tokens: one type scale + palette so every section stays in harmony ──
+   48 hero · 22 ticker accent · 18 primary data / section headers ·
+   15 form · 13 body · 12 change · 11 labels */
+:root {
+  --fs-hero: 48px;
+  --fs-ticker: 22px;
+  --fs-data: 18px;      /* live price, metric tiles, verdict values, section headers */
+  --fs-form: 15px;
+  --fs-body: 13px;
+  --fs-change: 12px;
+  --fs-label: 11px;
+
+  --teal: #00f5d4;
+  --bear: #ff6b6b;
+  --amber: #f5a623;
+  --text: #e0e0e0;
+  --muted: #aaa;
+  --dim: #666;
+  --faint: #444;
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -24,19 +45,30 @@ h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
 .tag-bear { background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid #ff6b6b30; }
 .tag-neut { background: rgba(245,166,35,0.15); color: #f5a623; border: 1px solid #f5a62330; }
 
-.section-header { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.18em; color: #00f5d4; border-bottom: 1px solid #00f5d420; padding-bottom: 6px; margin-top: 1.5rem; margin-bottom: 14px; }
+.section-header { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-data); letter-spacing: 0.18em; color: var(--teal); border-bottom: 1px solid #00f5d420; padding-bottom: 6px; margin-top: 1.5rem; margin-bottom: 14px; }
 .verdict-box { background: rgba(255,214,10,0.06); border: 1px solid rgba(255,214,10,0.25); border-radius: 12px; padding: 20px 24px; margin-top: 10px; }
+
+/* ── Hero / brand ── */
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-hero); letter-spacing: 0.10em; }
+
+/* ── Live price header ── */
+.price-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: baseline; }
+.price-ticker { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-ticker); color: var(--teal); letter-spacing: 0.08em; }
+.price-value { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-data); color: #fff; }
+.price-change { font-size: var(--fs-change); }
+.price-name { font-size: var(--fs-label); color: var(--dim); margin-left: auto; align-self: center; }
+.idx-badge { background: rgba(255,214,10,0.1); border: 1px solid #ffd60a30; border-radius: 4px; padding: 2px 8px; font-size: 10px; color: #ffd60a; align-self: center; }
 
 /* ── Metrics ── */
 .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 16px; }
 .metric-tile { text-align: center; padding: 8px 4px; }
-.m-label { font-size: 11px; letter-spacing: 0.08em; color: #666; margin-bottom: 4px; }
-.m-value { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #e0e0e0; line-height: 1.1; }
+.m-label { font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--dim); margin-bottom: 4px; }
+.m-value { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-data); color: var(--text); line-height: 1.1; }
 
 /* ── Metric cards (verdict row) ── */
 .metric-card { text-align: left; }
-.metric-card .metric-label { font-size: 11px; letter-spacing: 0.08em; color: #666; margin-bottom: 4px; }
-.metric-card .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #e0e0e0; line-height: 1.1; }
+.metric-card .metric-label { font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--dim); margin-bottom: 4px; }
+.metric-card .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: var(--fs-data); color: var(--text); line-height: 1.1; }
 
 /* ── Inputs / buttons ── */
 .rocky-input {
@@ -45,7 +77,7 @@ h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
   border-radius: 8px;
   color: #fff;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
+  font-size: var(--fs-form);
   letter-spacing: 0.1em;
   padding: 10px 12px;
   width: 100%;
@@ -58,7 +90,7 @@ h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
   border-radius: 8px;
   color: #fff;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
+  font-size: var(--fs-form);
   letter-spacing: 0.1em;
   padding: 10px 12px;
   width: 100%;
@@ -84,8 +116,8 @@ h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
 .hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
 
 /* ── Tables ── */
-.rocky-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.rocky-table th { text-align: left; color: #666; font-weight: 500; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11px; letter-spacing: 0.06em; }
+.rocky-table { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
+.rocky-table th { text-align: left; color: var(--dim); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: var(--fs-label); letter-spacing: 0.06em; }
 .rocky-table td { padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); }
 
 /* ── Two-column layout ── */
@@ -109,9 +141,11 @@ h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.12em; }
 @media (max-width: 768px) {
   .block-container { max-width: 100%; padding-left: 0.75rem; padding-right: 0.75rem; }
   .rocky-hero { text-align: center; }
-  .rocky-hero .hero-title { font-size: 44px; }
+  .rocky-hero .hero-title { font-size: 38px; }
   .rocky-divider { width: 180px; margin: 0 auto 24px; }
   .section-header { text-align: center; }
+  .price-row { justify-content: center; }
+  .price-name { margin-left: 0; width: 100%; text-align: center; }
   .metrics-grid { grid-template-columns: repeat(2, 1fr); }
   .two-col { grid-template-columns: 1fr; gap: 16px; }
   .rocky-form { grid-template-columns: 1fr; }

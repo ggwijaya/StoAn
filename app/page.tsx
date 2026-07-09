@@ -46,25 +46,13 @@ export default function Home() {
         <span
           className="hero-title"
           style={{
-            fontFamily: "Bebas Neue, sans-serif",
-            fontSize: 64,
-            letterSpacing: "0.10em",
             color: "#00f5d4",
             textShadow: "0 0 40px rgba(0,245,212,0.45)",
           }}
         >
           ROCKY
         </span>
-        <span
-          className="hero-title"
-          style={{
-            fontFamily: "Bebas Neue, sans-serif",
-            fontSize: 64,
-            letterSpacing: "0.10em",
-            color: "#fff",
-            marginLeft: 14,
-          }}
-        >
+        <span className="hero-title" style={{ color: "#fff", marginLeft: 14 }}>
           SIGNAL
         </span>
         <br />
